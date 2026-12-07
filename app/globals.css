@@ -1,37 +1,100 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3f0ec;
-  --foreground: #171512;
+  --cream: #fff8e7;
+  --ink: #111111;
+  --sun: #ffd84d;
+  --bubble: #ff9ec7;
+  --sky: #9fc3ff;
+  --mint: #a8f0c6;
+  --tomato: #ff6b4a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-sun: var(--sun);
+  --color-bubble: var(--bubble);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-tomato: var(--tomato);
+
+  --font-display: var(--font-space-grotesk);
+  --font-hand: var(--font-caveat);
+
+  --shadow-brutal: 4px 4px 0 0 var(--ink);
+  --shadow-brutal-lg: 8px 8px 0 0 var(--ink);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cream);
+  background-image: radial-gradient(rgb(17 17 17 / 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
-@keyframes noise-flicker {
+::selection {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+/* Bouton / carte qui « s'enfonce » au survol */
+.press {
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+.press:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+.press:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 0 var(--ink);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 22s linear infinite;
+}
+
+@keyframes wobble {
   0%,
   100% {
-    opacity: 1;
+    transform: rotate(-8deg);
   }
   50% {
-    opacity: 0.75;
+    transform: rotate(8deg);
   }
 }
-
-.animate-noise {
-  animation: noise-flicker 0.7s steps(3) infinite;
+.animate-wobble {
+  animation: wobble 4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-noise {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-wobble {
     animation: none;
+  }
+  .press,
+  .press:hover,
+  .press:active {
+    transition: none;
+    transform: none;
   }
 }
